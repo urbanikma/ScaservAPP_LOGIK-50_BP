@@ -11,6 +11,7 @@ public class Wall {
     private int width;
     private final int[] rowHeights;
     private final ArrayList<Row> rows;
+    private Corner corner;
 
     public Wall(int length,int height, int width) {
         rows = new ArrayList<>();
@@ -33,32 +34,6 @@ public class Wall {
 horní metoda bude napojena na neuronovou síť, která bude vracet kolik a jaké výšky řady budou zpracovávány.
 Dolní metoda je zatím pouze por účely testování. jednoduchá logiky pro určení počtu ŕad nad sebou.
  */
-    private int[] placeholderDecidingMethod(int height){
-        int[] array = null;
-        if (height == 2400){
-            array = new int[2];
-            for (int i=0;i < array.length;i++){
-                array[i] = 1200;
-            }
-        } else if (height == 3000) {
-            array = new int[2];
-            for (int i=0;i < array.length;i++){
-                array[i] = 1500;
-            }
-        } else if (height == 2700) {
-            array = new int[2];
-            array[0]=1500;
-            array[1]=1200;
-        }else if (height == 1500) {
-            array = new int[1];
-            array[0]=1500;
-        }else if (height == 1200) {
-            array = new int[1];
-            array[0]=1200;
-        }
-        return array;
-    }
-
     public int getLength() {
         return length;
     }
@@ -92,5 +67,31 @@ Dolní metoda je zatím pouze por účely testování. jednoduchá logiky pro ur
             IO.println("Řada "+i+": ");
             IO.println(r);
         }
+    }
+
+    private int[] placeholderDecidingMethod(int height){
+        int[] array = null;
+        if (height == 2400){
+            array = new int[2];
+            for (int i=0;i < array.length;i++){
+                array[i] = 1200;
+            }
+        } else if (height == 3000) {
+            array = new int[2];
+            for (int i=0;i < array.length;i++){
+                array[i] = 1500;
+            }
+        } else if (height == 2700) {
+            array = new int[2];
+            array[0]=1500;
+            array[1]=1200;
+        }else if (height == 1500) {
+            array = new int[1];
+            array[0]=1500;
+        }else if (height == 1200) {
+            array = new int[1];
+            array[0]=1200;
+        }
+        return array;
     }
 }

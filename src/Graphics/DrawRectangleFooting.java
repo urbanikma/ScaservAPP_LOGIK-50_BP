@@ -24,12 +24,15 @@ public class DrawRectangleFooting {
 
         return vram;
     }
+
     private int calculateMarginFlorPlan(Panel panel){
         return Math.round(margin-(panel.getWidth()*scale));
     }
+
     private int calculateDistanceFlorPlan(int distance){
         return Math.round(margin+distance*scale);
     }
+
     private int calculateMarginForView(RectangleFooting f){
         return Math.round((f.getWidth()*scale)+2*margin);
     }

@@ -41,19 +41,33 @@ public class TestWindow extends JPanel {
         this.add(imagePanel);
 
 
-        //send dimensions
+        //send dimensionsFooting
         JButton button1 = new JButton();
         button1.setBounds(200,30,150,30);
-        button1.setText("Zadat Rozměry");
+        button1.setText("Generuj Patku");
 
         button1.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                DrawRectangleFooting drawing = new DrawRectangleFooting(getLengthFromField(),getWidthFromField(),1200);
+                DrawRectangleFooting drawing = new DrawRectangleFooting(getLengthFromField(),getWidthFromField(),getHeightFromField());
                 imagePanel.setImage(drawing.getVram().getImage());
             }
         });
         this.add(button1);
+
+        //send dimensionsFooting
+        JButton button3 = new JButton();
+        button3.setBounds(200,70,150,30);
+        button3.setText("Generuj Stěnu");
+
+        button3.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                DrawWall w = new DrawWall(getLengthFromField(),getHeightFromField(),getWidthFromField());
+                imagePanel.setImage(w.getVram().getImage());
+            }
+        });
+        this.add(button3);
 
         //save image as PNG
         JButton button2 = new JButton();
@@ -71,33 +85,33 @@ public class TestWindow extends JPanel {
         //input Length
         textFieldLength = new JTextField();
         textFieldLength.setEditable(true);
-        textFieldLength.setBounds(360,30,100,30);
+        textFieldLength.setBounds(360,45,100,30);
         this.add(textFieldLength);
 
         JLabel labelLength = new JLabel();
-        labelLength.setBounds(360,5,100,30);
+        labelLength.setBounds(360,20,100,30);
         labelLength.setText("Délka:");
         this.add(labelLength);
 
         //input Width
         textFieldWidth = new JTextField();
         textFieldWidth.setEditable(true);
-        textFieldWidth.setBounds(470,30,100,30);
+        textFieldWidth.setBounds(470,45,100,30);
         this.add(textFieldWidth);
 
         JLabel labelWidth = new JLabel();
-        labelWidth.setBounds(470,5,100,30);
+        labelWidth.setBounds(470,20,100,30);
         labelWidth.setText("Šířka");
         this.add(labelWidth);
 
         //input Height
         textFieldHeight = new JTextField();
         textFieldHeight.setEditable(true);
-        textFieldHeight.setBounds(580,30,100,30);
+        textFieldHeight.setBounds(580,45,100,30);
         this.add(textFieldHeight);
 
         JLabel labelHeight = new JLabel();
-        labelHeight.setBounds(580,5,100,30);
+        labelHeight.setBounds(580,20,100,30);
         labelHeight.setText("Výška");
         this.add(labelHeight);
 

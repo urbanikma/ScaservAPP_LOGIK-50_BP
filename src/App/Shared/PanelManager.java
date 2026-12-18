@@ -2,6 +2,7 @@ package App.Shared;
 
 import Graphics.RGB;
 
+import java.util.HashMap;
 import java.util.HashSet;
 
 /*
@@ -12,30 +13,22 @@ public class PanelManager {
     private static final HashSet<Panel> panels = new HashSet<>();
 
     private static void fillPanels() {
-        /*
-        App.Panely 1200
-         */
-        panels.add(new Panel(300,1200,100, new RGB(0,200,200)));
-        panels.add(new Panel(450,1200,100, new RGB(0,200,0)));
-        panels.add(new Panel(600,1200,100,new RGB(200,200,0)));
-        panels.add(new Panel(750,1200,100,new RGB(200,0,200)));
-        panels.add(new Panel(900,1200,100, new RGB(100,100,100)));
-        /*
-        App.Panely 1500
-         */
-        panels.add(new Panel(300,1500,100,new RGB(0,200,200)));
-        panels.add(new Panel(450,1500,100,new RGB(0,200,0)));
-        panels.add(new Panel(600,1500,100,new RGB(200,200,0)));
-        panels.add(new Panel(750,1500,100,new RGB(200,0,200)));
-        panels.add(new Panel(900,1500,100,new RGB(100,100,100)));
-        /*
-        App.Panely 2700
-         */
-        panels.add(new Panel(300,2700,100,new RGB(0,200,200)));
-        panels.add(new Panel(450,2700,100,new RGB(0,200,0)));
-        panels.add(new Panel(600,2700,100,new RGB(200,200,0)));
-        panels.add(new Panel(750,2700,100,new RGB(200,0,200)));
-        panels.add(new Panel(900,2700,100,new RGB(100,100,100)));
+        int lengths[] = {300,450,600,750,900};
+        int heights[] = {1200,1500,2700};
+        int width = 100;
+        HashMap<Integer,RGB> colors = new HashMap<>();
+
+        colors.put(300,new RGB(0,200,200));
+        colors.put(450,new RGB(0,200,0));
+        colors.put(600,new RGB(200,200,0));
+        colors.put(750,new RGB(200,0,200));
+        colors.put(900,new RGB(100,100,100));
+
+        for (int i=0; i < lengths.length; i++){
+            for (int j=0; j< heights.length; j++){
+                panels.add(new Panel(lengths[i],heights[j],width,colors.get(lengths[i])));
+            }
+        }
     }
 
     public static Panel getLargest(int height){
@@ -67,7 +60,7 @@ public class PanelManager {
         int diff = Integer.MAX_VALUE;
 
         for (Panel p : tempPanels){
-            if (length - p.getLength()>=0 && length - p.getLength() < diff){
+            if (length - p.getLength()>=0 && length - p.getLength() <= diff){
                 diff = length - p.getLength();
                 closestSmallerPanel = p;
             }

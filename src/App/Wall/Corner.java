@@ -15,6 +15,7 @@ public class Corner {
     private Panel panel1;
     //private Panel panel2; // preparation for connecting walls with different widths
     private int compensation;
+    private Wall wall;
 
     public Corner(int width, int height){
         setWallWidth1(width);

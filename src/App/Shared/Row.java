@@ -18,13 +18,13 @@ public class Row {
         setLength(length);
         setHeight(height);
         setPanelsInRow(new ArrayList<>());
-        calculateRow();
+        calculateRow(length);
     }
 /*
 metoda provádí samotný výpočet
  */
-    private void calculateRow () {
-        int tempLength = getLength();
+    private void calculateRow (int length) {
+        int tempLength = length;
         Panel tempPanel = PanelManager.getLargest(this.getHeight());
 
         while (tempLength > tempPanel.getLength()&& tempLength- tempPanel.getLength()>=300) {
