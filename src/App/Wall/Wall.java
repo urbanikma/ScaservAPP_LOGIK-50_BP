@@ -11,7 +11,8 @@ public class Wall {
     private int width;
     private final int[] rowHeights;
     private final ArrayList<Row> rows;
-    private Corner corner;
+    private Corner cornerPre;
+    private Corner cornerNext;
 
     public Wall(int length,int height, int width) {
         rows = new ArrayList<>();
@@ -58,6 +59,24 @@ Dolní metoda je zatím pouze por účely testování. jednoduchá logiky pro ur
         this.width = width;
     }
 
+    public Corner getCornerPre() {
+        return cornerPre;
+    }
+
+    public void setCornerPre(Corner cornerPre) {
+        this.cornerPre = cornerPre;
+    }
+
+    public Corner getCornerNext() {
+        return cornerNext;
+    }
+
+    public void setCornerNext(Corner cornerNext) {
+        cornerNext.setWallPre(this);
+        this.cornerNext = cornerNext;
+
+    }
+
     public ArrayList<Row> getRows(){
         return rows;
     }
@@ -94,4 +113,6 @@ Dolní metoda je zatím pouze por účely testování. jednoduchá logiky pro ur
         }
         return array;
     }
+
+
 }
