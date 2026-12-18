@@ -1,6 +1,5 @@
 package Graphics;
 
-import App.Footing.RectangleFooting;
 import App.Shared.Panel;
 import App.Shared.Row;
 import App.Wall.Wall;
@@ -12,11 +11,18 @@ public class DrawWall {
 
     public DrawWall(int length,int height, int width ){
         Wall w = new Wall(length, height, width);
-        vram = drawWallDocumentation(w);
+        setVram(drawWallDocumentation(w));
     }
 
     private V_RAM drawWallDocumentation(Wall w){
         V_RAM vram = new V_RAM(calculateVRAMWidth(w),calculateVRAMHeight(w));
+
+        drawWallH(vram, w);
+
+        return vram;
+    }
+
+    private void drawWallH(V_RAM vram, Wall w){
 
         DrawPanels.drawPanelsFlorPlanH(vram,w.getRows().getFirst(),margin,calculateMarginFlorPlan(w.getRows().getFirst().getPanelsInRow().getFirst()));
         DrawPanels.drawPanelsFlorPlanH(vram,w.getRows().getFirst(),margin,calculateDistanceFlorPlan(w.getWidth()));
@@ -27,7 +33,6 @@ public class DrawWall {
             DrawPanels.drawPanelsView(vram, r, margin, calculateMarginForView(w)+tempMarginForView);
             tempMarginForView = Math.round(r.getHeight()*scale);
         }
-        return vram;
     }
 
     private int calculateMarginFlorPlan(Panel panel){
@@ -49,9 +54,6 @@ public class DrawWall {
     private int calculateVRAMHeight(Wall w){
         return Math.round(3*margin+(w.getWidth()*scale)+(w.getHeight()*scale));
     }
-
-
-
     private void setVram(V_RAM vram){
         this.vram=vram;
     }
