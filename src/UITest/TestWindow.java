@@ -28,7 +28,7 @@ public class TestWindow extends JPanel {
 
         initialize();
         vram = new V_RAM(1000, 1000);
-
+        //NumbersRasterMap charMap = new NumbersRasterMap();
         imagePanel.setImage(vram.getImage());
     }
 
@@ -66,7 +66,12 @@ public class TestWindow extends JPanel {
         button3.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                DrawWall w = new DrawWall(getLengthFromField(),getHeightFromField(),getWidthFromField());
+                DrawWall w = null;
+                try {
+                    w = new DrawWall(getLengthFromField(),getHeightFromField(),getWidthFromField());
+                } catch (IOException ex) {
+                    throw new RuntimeException(ex);
+                }
                 imagePanel.setImage(w.getVram().getImage());
             }
         });

@@ -7,19 +7,21 @@ import App.Wall.Wall;
 import Graphics.Shared.V_RAM;
 import Graphics.Geometry.DimensionLines;
 
+import java.io.IOException;
+
 public class DrawWall {
     private V_RAM vram;
     private float scale = 0.1F;
     private int margin = 50;
 
-    public DrawWall(int length,int height, int width){
+    public DrawWall(int length,int height, int width) throws IOException {
         Wall w = new Wall(length, height, width);
         w.setCornerNext(new Corner(width,height));
         w.getCornerNext().setWallNext(w);
         setVram(drawWallDocumentation(w));
     }
 
-    private V_RAM drawWallDocumentation(Wall w){
+    private V_RAM drawWallDocumentation(Wall w) throws IOException {
         //V_RAM vram = new V_RAM(calculateVRAMWidth(w),calculateVRAMHeight(w));
         //V_RAM vram = new V_RAM(calculateVRAMHeight(w),calculateVRAMWidth(w));
         V_RAM vram = generateV_RAM(w);
