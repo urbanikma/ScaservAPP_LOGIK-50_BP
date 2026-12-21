@@ -1,6 +1,9 @@
 package UITest;
 
-import Graphics.*;
+import Graphics.Formwork.DrawRectangleFooting;
+import Graphics.Formwork.DrawWall;
+import Graphics.Shared.V_RAM;
+
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;

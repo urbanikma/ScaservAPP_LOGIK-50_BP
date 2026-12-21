@@ -46,8 +46,6 @@ public class RectangleFooting {
         this.height = height;
     }
 
-
-
     public void printForTest() {
         IO.println("Délka:");
         IO.println(getRowLength());

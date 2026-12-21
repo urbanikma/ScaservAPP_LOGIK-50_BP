@@ -1,4 +1,4 @@
-package Graphics;
+package Graphics.Shared;
 
 import java.awt.image.BufferedImage;
 /*

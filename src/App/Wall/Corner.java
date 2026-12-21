@@ -11,8 +11,8 @@ public class Corner {
     //private int wallWidth2; // preparation for connecting walls with different widths
     private int height;
     private final int cornerComponentWidth = 300; //set component dimension
-    private Panel panel1;
-    //private Panel panel2; // preparation for connecting walls with different widths
+    private Panel panel;
+    private Panel panelUNI;
     private int compensation;
     private Wall wallPre;
     private Wall wallNext;
@@ -20,7 +20,8 @@ public class Corner {
     public Corner(int width, int height) {
         setWallWidth1(width);
         setHeight(height);
-        setPanel1(calculatePanel(width,cornerComponentWidth));
+        setPanel(calculatePanel(width,cornerComponentWidth));
+        setPanelUNI(calculateUniPanel(width,cornerComponentWidth));
         setCompensation(calculateCompensation(width,cornerComponentWidth));
     }
 
@@ -29,8 +30,17 @@ public class Corner {
         return PanelManager.getClosestSmaller(temp, getHeight());
     }
 
+    private Panel calculateUniPanel(int width, int componentDimension){
+        if (width+componentDimension+PanelManager.getLargest(height).getWidth()+150 <= 750){
+            return  PanelManager.getClosestSmaller(750, getHeight());
+        } else {
+            return  PanelManager.getClosestSmaller(900, getHeight());
+        }
+
+    }
+
     private int calculateCompensation(int width, int componentDimension){
-        return width + componentDimension - panel1.getLength();
+        return width + componentDimension - panel.getLength();
     }
 
     public int getWallWidth1() {
@@ -53,12 +63,19 @@ public class Corner {
         return cornerComponentWidth;
     }
 
-    public Panel getPanel1() {
-        return panel1;
+    public Panel getPanel() {
+        return panel;
     }
 
-    public void setPanel1(Panel panel1) {
-        this.panel1 = panel1;
+    public void setPanel(Panel panel) {
+        this.panel = panel;
+    }
+
+    public Panel getPanelUNI() {
+        return panelUNI;
+    }
+    public void setPanelUNI(Panel panelUNI) {
+        this.panelUNI = panelUNI;
     }
 
     public int getCompensation() {

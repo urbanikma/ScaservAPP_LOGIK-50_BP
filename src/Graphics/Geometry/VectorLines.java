@@ -1,8 +1,12 @@
-package Graphics;
+package Graphics.Geometry;
+
+import Graphics.Shared.RGB;
+import Graphics.Shared.V_RAM;
+
 /*
 Třída pro vykreslování úseček
  */
-public class Geometry {
+public class VectorLines {
     //úsečka sklon do 45°
     private static void drawLineX(V_RAM vRam, int x1, int y1, int x2, int y2, RGB rgb ){
         if (x1 > x2) {
@@ -15,10 +19,10 @@ public class Geometry {
         float a = (float) dy / (float) dx;
         float b = (float) y1-a*x1;
 
-        vRam.setPixel(x1,y1,255,255,255);
+        vRam.setPixel(x1,y1,rgb.getARGB());
         for (int x = x1+1; x < x2; x++){
             int y=Math.round(a*x+b);
-            vRam.setPixel(x,(int)(y+0.5),255,255,255);
+            vRam.setPixel(x,(int)(y+0.5),rgb.getARGB());
         }
         vRam.setPixel(x2,y2, rgb.getARGB());
     }
@@ -33,10 +37,10 @@ public class Geometry {
 
         float a = (float) dx / (float) dy;
         float b = (float) x1-a*y1;
-        vRam.setPixel(x1,y1,255,255,255);
+        vRam.setPixel(x1,y1,rgb.getARGB());
         for (int y = y1+1; y < y2; y++){
             int x = Math.round(a*y+b);
-            vRam.setPixel((int)(x+0.5),y,255,255,255);
+            vRam.setPixel((int)(x+0.5),y,rgb.getARGB());
         }
         vRam.setPixel(x2,y2,rgb.getARGB());
     }

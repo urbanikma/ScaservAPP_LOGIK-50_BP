@@ -1,7 +1,9 @@
-package Graphics;
+package Graphics.Formwork;
 
 import App.Shared.Panel;
 import App.Shared.Row;
+import Graphics.Shared.V_RAM;
+
 /*
 třída vykresluje půdorysně jednotlivé panely z řady
  */

@@ -1,6 +1,6 @@
 package App.Shared;
 
-import Graphics.RGB;
+import Graphics.Shared.RGB;
 
 import java.util.HashMap;
 import java.util.HashSet;

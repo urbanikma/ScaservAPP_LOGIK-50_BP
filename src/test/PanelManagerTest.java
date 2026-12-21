@@ -2,7 +2,7 @@ package test;
 
 import App.Shared.Panel;
 import App.Shared.PanelManager;
-import Graphics.RGB;
+import Graphics.Shared.RGB;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;

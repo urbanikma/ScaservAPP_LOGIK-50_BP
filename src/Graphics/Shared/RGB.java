@@ -1,4 +1,4 @@
-package Graphics;
+package Graphics.Shared;
 /*
 Třída pro práci s RGB
 vychází ze třídy z frameworku pro Kurz XGALP

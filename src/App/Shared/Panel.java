@@ -1,6 +1,6 @@
 package App.Shared;
 
-import Graphics.RGB;
+import Graphics.Shared.RGB;
 /*
 Třída je reprezentací bednícího panelu s jeho potřebnými atributy
  */

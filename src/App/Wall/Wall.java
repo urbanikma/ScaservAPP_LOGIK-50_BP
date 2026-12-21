@@ -80,6 +80,7 @@ Dolní metoda je zatím pouze por účely testování. jednoduchá logiky pro ur
     public ArrayList<Row> getRows(){
         return rows;
     }
+
     public void printWall(){
         int i=1;
         for (Row r : rows){

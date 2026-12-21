@@ -1,10 +1,11 @@
-package Graphics;
+package Graphics.Formwork;
 
 import App.Footing.RectangleFooting;
 import App.Shared.Panel;
+import Graphics.Shared.V_RAM;
 
 public class DrawRectangleFooting {
-    private  V_RAM vram;
+    private V_RAM vram;
     private float scale = 0.1F;
     private int margin = 50;
 
