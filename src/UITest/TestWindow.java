@@ -1,5 +1,6 @@
 package UITest;
 
+import App.Wall.Wall;
 import Graphics.Formwork.DrawRectangleFooting;
 import Graphics.Formwork.DrawWall;
 import Graphics.Shared.V_RAM;
@@ -66,13 +67,16 @@ public class TestWindow extends JPanel {
         button3.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                DrawWall w = null;
+
+                Wall w = new Wall(getLengthFromField(),getHeightFromField(),getWidthFromField());
+
+                DrawWall dw = null;
                 try {
-                    w = new DrawWall(getLengthFromField(),getHeightFromField(),getWidthFromField());
+                    dw = new DrawWall(w,0,0,500,0.1f);
                 } catch (IOException ex) {
                     throw new RuntimeException(ex);
                 }
-                imagePanel.setImage(w.getVram().getImage());
+                imagePanel.setImage(dw.getVram().getImage());
             }
         });
         this.add(button3);
@@ -98,7 +102,7 @@ public class TestWindow extends JPanel {
 
         JLabel labelLength = new JLabel();
         labelLength.setBounds(360,20,100,30);
-        labelLength.setText("Délka:");
+        labelLength.setText("Délka: mm");
         this.add(labelLength);
 
         //input Width
@@ -109,7 +113,7 @@ public class TestWindow extends JPanel {
 
         JLabel labelWidth = new JLabel();
         labelWidth.setBounds(470,20,100,30);
-        labelWidth.setText("Šířka");
+        labelWidth.setText("Šířka: mm");
         this.add(labelWidth);
 
         //input Height
@@ -120,7 +124,7 @@ public class TestWindow extends JPanel {
 
         JLabel labelHeight = new JLabel();
         labelHeight.setBounds(580,20,100,30);
-        labelHeight.setText("Výška");
+        labelHeight.setText("Výška: mm");
         this.add(labelHeight);
 
         JFrame frame = new JFrame("Raster Graphics");

@@ -7,8 +7,7 @@ import App.Shared.PanelManager;
 Třida počítá komponenty pro Roh dvou kolmých stěn, stejné šířky, Třídy v balíku Wall Zatím nebyly více testovány než na úrovni unit testů
  */
 public class Corner {
-    private int wallWidth1;
-    //private int wallWidth2; // preparation for connecting walls with different widths
+    private int wallWidth;
     private int height;
     private final int cornerComponentWidth = 300; //set component dimension
     private Panel panel;
@@ -18,23 +17,30 @@ public class Corner {
     private Wall wallNext;
 
     public Corner(int width, int height) {
-        setWallWidth1(width);
+        setWallWidth(width);
         setHeight(height);
         setPanel(calculatePanel(width,cornerComponentWidth));
         setPanelUNI(calculateUniPanel(width,cornerComponentWidth));
         setCompensation(calculateCompensation(width,cornerComponentWidth));
     }
+    public Corner(Corner corner) {
+        setWallWidth(corner.wallWidth);
+        setHeight(corner.height);
+        setPanel(corner.panel);
+        setPanelUNI(corner.panelUNI);
+        setCompensation(corner.compensation);
+    }
 
     private Panel calculatePanel(int width, int componentDimension){
         int temp = width + componentDimension;
-        return PanelManager.getClosestSmaller(temp, getHeight());
+        return PanelManager.getClosestSmallerPanel(temp, getHeight());
     }
 
     private Panel calculateUniPanel(int width, int componentDimension){
-        if (width+componentDimension+PanelManager.getLargest(height).getWidth()+150 <= 750){
-            return  PanelManager.getClosestSmaller(750, getHeight());
+        if (width+componentDimension+PanelManager.getLargestPanel(height).getWidth()+150 <= 750){
+            return  PanelManager.getClosestSmallerPanel(750, getHeight());
         } else {
-            return  PanelManager.getClosestSmaller(900, getHeight());
+            return  PanelManager.getClosestSmallerPanel(900, getHeight());
         }
 
     }
@@ -43,19 +49,19 @@ public class Corner {
         return width + componentDimension - panel.getLength();
     }
 
-    public int getWallWidth1() {
-        return wallWidth1;
+    public int getWallWidth() {
+        return wallWidth;
     }
 
-    public void setWallWidth1(int wallWidth1) {
-        this.wallWidth1 = wallWidth1;
+    private void setWallWidth(int wallWidth) {
+        this.wallWidth = wallWidth;
     }
 
     public int getHeight() {
         return height;
     }
 
-    public void setHeight(int height) {
+    private void setHeight(int height) {
         this.height = height;
     }
 
@@ -67,14 +73,15 @@ public class Corner {
         return panel;
     }
 
-    public void setPanel(Panel panel) {
+    private void setPanel(Panel panel) {
         this.panel = panel;
     }
 
     public Panel getPanelUNI() {
         return panelUNI;
     }
-    public void setPanelUNI(Panel panelUNI) {
+
+    private void setPanelUNI(Panel panelUNI) {
         this.panelUNI = panelUNI;
     }
 
@@ -82,7 +89,7 @@ public class Corner {
         return compensation;
     }
 
-    public void setCompensation(int compensation) {
+    private void setCompensation(int compensation) {
         this.compensation = compensation;
     }
 

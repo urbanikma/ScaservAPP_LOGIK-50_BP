@@ -22,6 +22,7 @@ public class Wall {
         rowHeights = decideRowHeights(height);
         generateWall();
     }
+
     private void generateWall(){
         for (int i=0; i < rowHeights.length; i++){
             rows.add(new Row(getLength(),rowHeights[i]));
@@ -39,7 +40,7 @@ Dolní metoda je zatím pouze por účely testování. jednoduchá logiky pro ur
         return length;
     }
 
-    public void setLength(int length) {
+    private void setLength(int length) {
         this.length = length;
     }
 
@@ -47,7 +48,7 @@ Dolní metoda je zatím pouze por účely testování. jednoduchá logiky pro ur
         return height;
     }
 
-    public void setHeight(int height) {
+    private void setHeight(int height) {
         this.height = height;
     }
 
@@ -55,7 +56,7 @@ Dolní metoda je zatím pouze por účely testování. jednoduchá logiky pro ur
         return width;
     }
 
-    public void setWidth(int width) {
+    private void setWidth(int width) {
         this.width = width;
     }
 

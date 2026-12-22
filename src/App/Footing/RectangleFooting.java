@@ -26,7 +26,7 @@ public class RectangleFooting {
         return length;
     }
 
-    public void setLength(int length) {
+    private void setLength(int length) {
         this.length = length;
     }
 
@@ -34,7 +34,7 @@ public class RectangleFooting {
         return width;
     }
 
-    public void setWidth(int width) {
+    private void setWidth(int width) {
         this.width = width;
     }
 
@@ -42,7 +42,7 @@ public class RectangleFooting {
         return height;
     }
 
-    public void setHeight(int height) {
+    private void setHeight(int height) {
         this.height = height;
     }
 
@@ -58,7 +58,7 @@ public class RectangleFooting {
         return rowLength;
     }
 
-    public void setRowLength(Row rowLength) {
+    private void setRowLength(Row rowLength) {
         this.rowLength = rowLength;
     }
 
@@ -66,7 +66,7 @@ public class RectangleFooting {
         return rowWidth;
     }
 
-    public void setRowWidth(Row rowWidth) {
+    private void setRowWidth(Row rowWidth) {
         this.rowWidth = rowWidth;
     }
 }

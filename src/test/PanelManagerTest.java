@@ -29,13 +29,13 @@ public class PanelManagerTest {
 
     @Test
     void testGetLargest() {
-        assertEquals(testPanel1.getLength(), PanelManager.getLargest(testPanel1.getHeight()).getLength());
-        assertEquals(testPanel1.getHeight(), PanelManager.getLargest(testPanel1.getHeight()).getHeight());
+        assertEquals(testPanel1.getLength(), PanelManager.getLargestPanel(testPanel1.getHeight()).getLength());
+        assertEquals(testPanel1.getHeight(), PanelManager.getLargestPanel(testPanel1.getHeight()).getHeight());
     }
 
     @Test
     void testGetClosestSmaller() {
-        assertEquals(testPanel2.getLength(), PanelManager.getClosestSmaller(testPanel2.getLength(),testPanel2.getHeight()).getLength());
-        assertEquals(testPanel2.getHeight(), PanelManager.getClosestSmaller(testPanel2.getLength(),testPanel2.getHeight()).getHeight());
+        assertEquals(testPanel2.getLength(), PanelManager.getClosestSmallerPanel(testPanel2.getLength(),testPanel2.getHeight()).getLength());
+        assertEquals(testPanel2.getHeight(), PanelManager.getClosestSmallerPanel(testPanel2.getLength(),testPanel2.getHeight()).getHeight());
     }
 }

@@ -17,11 +17,11 @@ public class DrawRectangleFooting {
     private V_RAM drawFootingDocumentation(RectangleFooting f){
         V_RAM vram = new V_RAM(calculateVRAMWidth(f),calculateVRAMHeight(f));
 
-        DrawPanels.drawPanelsFlorPlanH(vram,f.getRowLength(),margin,calculateMarginFlorPlan(f.getRowLength().getPanelsInRow().getFirst()));
-        DrawPanels.drawPanelsFlorPlanV(vram,f.getRowWidth(), calculateMarginFlorPlan(f.getRowLength().getPanelsInRow().getFirst()),margin);
-        DrawPanels.drawPanelsFlorPlanH(vram,f.getRowLength(),margin,calculateDistanceFlorPlan(f.getWidth()));
-        DrawPanels.drawPanelsFlorPlanV(vram,f.getRowWidth(),calculateDistanceFlorPlan(f.getLength()),margin);
-        DrawPanels.drawPanelsView(vram,f.getRowLength(),margin,calculateMarginForView(f));
+        DrawPanelRow.drawPanelsFlorPlanH(vram,f.getRowLength(),margin,calculateMarginFlorPlan(f.getRowLength().getPanelsInRow().getFirst()),scale);
+        DrawPanelRow.drawPanelsFlorPlanV(vram,f.getRowWidth(), calculateMarginFlorPlan(f.getRowLength().getPanelsInRow().getFirst()),margin,scale);
+        DrawPanelRow.drawPanelsFlorPlanH(vram,f.getRowLength(),margin,calculateDistanceFlorPlan(f.getWidth()),scale);
+        DrawPanelRow.drawPanelsFlorPlanV(vram,f.getRowWidth(),calculateDistanceFlorPlan(f.getLength()),margin,scale);
+        DrawPanelRow.drawPanelsView(vram,f.getRowLength(),margin,calculateMarginForView(f),scale);
 
         return vram;
     }

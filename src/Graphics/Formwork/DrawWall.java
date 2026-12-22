@@ -11,67 +11,74 @@ import java.io.IOException;
 
 public class DrawWall {
     private V_RAM vram;
-    private float scale = 0.1F;
-    private int margin = 50;
+    private float scale;
+    private int margin;
 
-    public DrawWall(int length,int height, int width) throws IOException {
-        Wall w = new Wall(length, height, width);
-        w.setCornerNext(new Corner(width,height));
+    public DrawWall(Wall w, int x, int y, int margin, float scale) throws IOException {
+        setScale(scale);
+        setMargin(margin);
+        w.setCornerNext(new Corner(w.getWidth(),w.getHeight()));
         w.getCornerNext().setWallNext(w);
-        setVram(drawWallDocumentation(w));
+        setVram(drawWallDocumentation(w,x,y));
     }
 
-    private V_RAM drawWallDocumentation(Wall w) throws IOException {
-        //V_RAM vram = new V_RAM(calculateVRAMWidth(w),calculateVRAMHeight(w));
-        //V_RAM vram = new V_RAM(calculateVRAMHeight(w),calculateVRAMWidth(w));
+    private V_RAM drawWallDocumentation(Wall w,int x, int y) throws IOException {
+        int actualX = x+scaleNumber(margin);
+        int actualY = y+scaleNumber(margin);
+
+        int viewX = x+scaleNumber(margin);
+        int viewY;
+
         V_RAM vram = generateV_RAM(w);
-        DimensionLines.drawDimensionLine(vram,margin,margin,Math.round(w.getLength()*scale));
-        drawWallH(vram, w,0,0);
-        drawWallV(vram, w.getCornerNext().getWallNext(),calculateWallXShift(w.getCornerNext().getWallNext()),calculateWallYShift(w.getCornerNext().getWallNext()));
-        DrawCorner.drawCorner(vram,w,margin,margin-10,scale);
-        drawWallWiev(vram,w,margin,calculateMarginForView(w));
+
+        DimensionLines.drawDimensionLine(vram,actualX,actualY,w.getLength()+300,scale);
+        drawWallH(vram, w,actualX,actualY);
+        actualX += scaleNumber(w.getLength());
+
+        DrawCorner.drawCorner(vram,w,actualX,actualY,scale);
+        actualX += scaleNumber(w.getCornerNext().getCornerComponentWidth()+w.getCornerNext().getWallWidth());
+        actualY += scaleNumber(w.getCornerNext().getCornerComponentWidth()+w.getCornerNext().getWallWidth());
+
+        drawWallV(vram, w.getCornerNext().getWallNext(),actualX,actualY);
+        actualY += scaleNumber(w.getCornerNext().getWallNext().getLength());
+        viewY = actualY + scaleNumber(margin/2);
+        drawWallView(vram,w,viewX,viewY);
         return vram;
+    }
+    private int scaleNumber(int i){
+        return Math.round(i*scale);
     }
 
     private void drawWallH(V_RAM vram, Wall w, int x, int y){
+        int topRowX = x;
+        int topRowY = y+scaleNumber(-w.getRows().getFirst().getPanelsInRow().getFirst().getWidth());
 
-        DrawPanels.drawPanelsFlorPlanH(vram,w.getRows().getFirst(),x+margin,y+calculateMarginFlorPlan(w.getRows().getFirst().getPanelsInRow().getFirst()));
-        DrawPanels.drawPanelsFlorPlanH(vram,w.getRows().getFirst(),x+margin,y+calculateDistanceFlorPlan(w.getWidth()));
+        DrawPanelRow.drawPanelsFlorPlanH(vram,w.getRows().getFirst(),topRowX,topRowY,scale);
+
+        int bottomRowX = +x;
+        int bottomRowY = y+ scaleNumber(w.getWidth());
+
+        DrawPanelRow.drawPanelsFlorPlanH(vram,w.getRows().getFirst(),bottomRowX,bottomRowY,scale);
         
     }
 
     private void drawWallV(V_RAM vram, Wall w, int x, int y){
-        DrawPanels.drawPanelsFlorPlanV(vram,w.getRows().getFirst(),x+calculateMarginFlorPlan(w.getRows().getFirst().getPanelsInRow().getFirst()),y+margin);
-        DrawPanels.drawPanelsFlorPlanV(vram,w.getRows().getFirst(),x+calculateDistanceFlorPlan(w.getWidth()),y+margin);
+        int topRowX = x;
+        int topRowY = y;
+
+        DrawPanelRow.drawPanelsFlorPlanV(vram,w.getRows().getFirst(),topRowX,topRowY,scale);
+
+        int bottomRowX = x+scaleNumber(-w.getWidth()-w.getRows().getFirst().getPanelsInRow().getFirst().getWidth());
+        int bottomRowY = y;
+
+        DrawPanelRow.drawPanelsFlorPlanV(vram,w.getRows().getFirst(),bottomRowX,bottomRowY,scale);
     }
 
-    private void drawWallWiev(V_RAM vram, Wall w, int x, int y){
-        int tempMarginForView = 0;
+    private void drawWallView(V_RAM vram, Wall w, int x, int y){
 
         for (Row r : w.getRows()) {
-            DrawPanels.drawPanelsView(vram, r, margin, calculateMarginForView(w)+tempMarginForView);
-            tempMarginForView = Math.round(r.getHeight()*scale);
-        }
-    }
-
-    private void drawCorner(V_RAM vram, Corner c){
-
-    }
-
-    private int calculateMarginFlorPlan(Panel panel){
-        return Math.round(margin-(panel.getWidth()*scale));
-    }
-
-    private int calculateDistanceFlorPlan(int distance){
-        return Math.round(margin+distance*scale);
-    }
-
-    private int calculateMarginForView(Wall w){
-        if (w.getCornerNext() == null){
-            return Math.round((w.getWidth()*scale)+2*margin);
-        }
-        else  {
-            return Math.round((w.getWidth()*scale)+2*margin+w.getCornerNext().getWallNext().getLength()*scale);
+            DrawPanelRow.drawPanelsView(vram, r,x , y,scale);
+            y += scaleNumber(r.getHeight());
         }
     }
 
@@ -92,44 +99,43 @@ public class DrawWall {
 
     private int calculateVRAMWidth(Wall w){
         if (w.getCornerNext()==null){
-            return Math.round(2*margin+w.getLength()*scale);
+            return scaleNumber(2*margin+w.getLength());
         }
         else  {
-            return Math.round(2*margin+w.getLength()*scale+(w.getCornerNext().getWallNext().getWidth()+w.getCornerNext().getCornerComponentWidth())*scale);
+            return scaleNumber(2*margin+w.getLength())+scaleNumber(w.getCornerNext().getWallNext().getWidth()+w.getCornerNext().getCornerComponentWidth());
         }
 
     }
 
     private int calculateVRAMHeightSimple(Wall w){
-        return Math.round(3*margin+(w.getWidth()*scale)+(w.getHeight()*scale));
+        return scaleNumber(3*margin+w.getWidth())+scaleNumber(w.getHeight());
     }
 
     private int calculateVRAMHeightComplex(Wall w){
-        return Math.round(3*margin+(w.getCornerNext().getWallNext().getLength()*scale)+(w.getHeight()*scale));
+        return scaleNumber(3*margin+w.getCornerNext().getWallNext().getLength()+w.getHeight());
     }
 
-    private int calculateWallXShift(Wall w){
-        if(w.getCornerPre() == null){
-            return 0;
-        }
-        else {
-            return Math.round(w.getCornerPre().getCornerComponentWidth()*scale+w.getLength()*scale);
-        }
-    }
-
-    private int calculateWallYShift(Wall w){
-        if(w.getCornerPre() == null){
-            return 0;
-        }
-        else {
-            return Math.round(w.getCornerPre().getCornerComponentWidth()*scale+w.getCornerPre().getWallPre().getWidth()*scale);
-        }
-    }
     private void setVram(V_RAM vram){
         this.vram=vram;
     }
 
     public V_RAM getVram() {
         return vram;
+    }
+
+    private void setMargin(int margin) {
+        this.margin = margin;
+    }
+
+    public int getMargin() {
+        return margin;
+    }
+
+    private void setScale(float scale) {
+        this.scale = scale;
+    }
+
+    private float getScale() {
+        return scale;
     }
 }

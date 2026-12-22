@@ -10,10 +10,11 @@ public class DimensionLines {
     private static final int distanceFromConstruction = 25;
     private static RGB color;
 
-    public static void drawDimensionLine(V_RAM vram, int x, int y, int length) throws IOException {
-
+    public static void drawDimensionLine(V_RAM vram, int x, int y, int length, float scale) throws IOException {
+        length = Math.round(length*scale);
         setColor(255,0,0);
-        drawNumbers(vram,x+length/2,y-distanceFromConstruction-2,length);
+        drawNumbers(vram,x+length/2,y-distanceFromConstruction-2,Math.round(length/scale));
+
         VectorLines.drawLine(vram,x-lineOverlap,y-distanceFromConstruction,x+length+lineOverlap,y-distanceFromConstruction,color);
         VectorLines.drawLine(vram, x, y-(distanceFromConstruction+lineOverlap),x,y,color);
         VectorLines.drawLine(vram, x+length, y-(distanceFromConstruction+lineOverlap),x+length,y,color);
@@ -23,7 +24,7 @@ public class DimensionLines {
 
     private static void drawNumbers(V_RAM vram, int x, int y, int length) throws IOException {
         NumberRenderer renderer = new NumberRenderer("src_imgs/numbers.png");
-        V_RAM numbers = renderer.render(length*10);
+        V_RAM numbers = renderer.render(Math.round(length));
         for (int i = 0; i < numbers.getWidth(); i++) {
             for (int j = 0; j < numbers.getHeight(); j++) {
                 vram.setPixel(i+x, j+y-numbers.getHeight(), numbers.getPixel(i, j));

@@ -31,7 +31,7 @@ public class PanelManager {
         }
     }
 
-    public static Panel getLargest(int height){
+    public static Panel getLargestPanel(int height){
         if (panels.isEmpty()) {
             fillPanels();
         }
@@ -45,7 +45,7 @@ public class PanelManager {
         }
         return temp;
     }
-    public static Panel getClosestSmaller(int length, int height) {
+    public static Panel getClosestSmallerPanel(int length, int height) {
         if (panels.isEmpty()) {
             fillPanels();
         }

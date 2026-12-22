@@ -20,19 +20,25 @@ public class Row {
         setPanelsInRow(new ArrayList<>());
         calculateRow(length);
     }
+    public Row(Row row) {
+        setLength(row.getLength());
+        setHeight(row.getHeight());
+        setPanelsInRow(row.getPanelsInRow());
+        setCompensation(row.getCompensation());
+    }
 /*
 metoda provádí samotný výpočet
  */
     private void calculateRow (int length) {
         int tempLength = length;
-        Panel tempPanel = PanelManager.getLargest(this.getHeight());
+        Panel tempPanel = PanelManager.getLargestPanel(this.getHeight());
 
         while (tempLength > tempPanel.getLength()&& tempLength- tempPanel.getLength()>=300) {
 
             tempLength -= tempPanel.getLength();
             addPanel(tempPanel);
         }
-        tempPanel = PanelManager.getClosestSmaller(tempLength, this.getHeight());
+        tempPanel = PanelManager.getClosestSmallerPanel(tempLength, this.getHeight());
         setCompensation(tempLength - tempPanel.getLength());
         getPanelsInRow().add(tempPanel);
     }
@@ -70,7 +76,7 @@ metoda provádí samotný výpočet
         return panelsInRow;
     }
 
-    public void setPanelsInRow(ArrayList<Panel> panelsInRow) {
+    private void setPanelsInRow(ArrayList<Panel> panelsInRow) {
         this.panelsInRow = panelsInRow;
     }
 
@@ -78,7 +84,7 @@ metoda provádí samotný výpočet
         return compensation;
     }
 
-    public void setCompensation(int compensation) {
+    private void setCompensation(int compensation) {
         this.compensation = compensation;
     }
 
@@ -97,7 +103,7 @@ metoda provádí samotný výpočet
     private boolean comparePanelArrayList(ArrayList<Panel> list){
         boolean result = true;
         for (int i=0; i< this.panelsInRow.toArray().length ; i++){
-            if(!panelsInRow.get(i).equals(list.get(i))){
+            if(!list.get(i).equals(panelsInRow.get(i))){
                 result = false;
             }
         }

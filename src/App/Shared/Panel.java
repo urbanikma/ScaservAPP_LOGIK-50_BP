@@ -10,25 +10,30 @@ public class Panel {
     private int width;
     private RGB rgb;
 
-    public Panel (int length, int height, int width,RGB rgb) {
+    public Panel (int length, int height, int width, RGB rgb) {
         setHeight(height);
         setLength(length);
         setWidth(width);
-        this.rgb = rgb;
+        setRGB(rgb);
     }
-     public Panel (Panel panel){
+    public Panel (int length, int height, int width, int r, int g, int b) {
+        setHeight(height);
+        setLength(length);
+        setWidth(width);
+        setRgb(r, g, b);
+    }
+    public Panel (Panel panel){
          setHeight(panel.getHeight());
          setLength(panel.getLength());
          setWidth(panel.getWidth());
          this.rgb = panel.getRGB();
     }
 
-
     public int getHeight() {
         return height;
     }
 
-    public void setHeight(int height) {
+    private void setHeight(int height) {
         this.height = height;
     }
 
@@ -36,7 +41,7 @@ public class Panel {
         return length;
     }
 
-    public void setLength(int length) {
+    private void setLength(int length) {
         this.length = length;
     }
 
@@ -44,12 +49,19 @@ public class Panel {
         return width;
     }
 
-    public void setWidth(int width) {
+    private void setWidth(int width) {
         this.width = width;
     }
 
     public RGB getRGB(){
         return rgb;
+    }
+
+    private void setRGB(RGB rgb){
+        this.rgb = rgb;
+    }
+    private void setRgb(int r, int g, int b){
+        this.rgb = new RGB(r,g,b);
     }
 
     @Override
@@ -60,7 +72,7 @@ public class Panel {
             return false;
         }
         else{
-            return compareLength(((Panel) o).getLength())&&compareHeight(((Panel) o).getHeight())&&compareWidth(((Panel) o).getWidth());
+            return compareLength(((Panel) o).getLength()) && compareHeight(((Panel) o).getHeight()) && compareWidth(((Panel) o).getWidth());
         }
     }
 
